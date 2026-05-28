@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthBot - AI Health Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">⚕️</span>
+                    <span class="logo-text">HealthBot</span>
+                    <span class="beta-badge">AI Assistant</span>
+                </div>
+                <div class="header-info">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">Connected</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3>📋 Symptoms Log</h3>
+                </div>
+                <div id="symptomHistory" class="symptom-history" style="display: none;">
+                    <ul id="historyList" class="history-list"></ul>
+                </div>
+                <div class="sidebar-empty" id="sidebarEmpty">
+                    <p>Your symptoms will appear here</p>
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="quick-actions">
+                    <h4>Quick Actions</h4>
+                    <button class="quick-btn" onclick="quickSymptom('I have a headache')">
+                        <span>🤕</span> Headache
+                    </button>
+                    <button class="quick-btn" onclick="quickSymptom('I have a fever')">
+                        <span>🌡️</span> Fever
+                    </button>
+                    <button class="quick-btn" onclick="quickSymptom('I have a cough')">
+                        <span>🤧</span> Cough
+                    </button>
+                    <button class="quick-btn" onclick="quickSymptom('I have a sore throat')">
+                        <span>😷</span> Sore Throat
+                    </button>
+                </div>
+
+                <div class="sidebar-divider"></div>
+
+                <button class="clear-btn" onclick="clearChat()">🔄 Clear Chat</button>
+            </aside>
+
+            <!-- Chat Section -->
+            <section class="chat-section">
+                <!-- Severity Badge -->
+                <div id="severityBadge" class="severity-badge" style="display: none;"></div>
+
+                <!-- Messages Window -->
+                <div id="messagesWindow" class="messages-window"></div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="input-controls">
+                        <select id="languageSelect" class="language-select">
+                            <option value="english">🌐 English</option>
+                            <option value="hindi">🇮🇳 हिंदी</option>
+                            <option value="marathi">🇮🇳 मराठी</option>
+                        </select>
+                    </div>
+
+                    <div class="message-input-container">
+                        <textarea 
+                            id="userInput" 
+                            class="message-input" 
+                            placeholder="Describe your symptoms or health concerns..."
+                            onkeydown="handleKeyDown(event)"
+                            rows="1"
+                        ></textarea>
+                        <button id="sendBtn" class="send-btn" onclick="sendMessage()">
+                            <span class="send-icon">⬆️</span>
+                        </button>
+                    </div>
+
+                    <div class="input-info">
+                        <small>💡 Shift + Enter for new line | Enter to send</small>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ <strong>Disclaimer:</strong> HealthBot provides general information only. Always consult a licensed medical professional for diagnosis and treatment.</p>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="scripy.js"></script>
+</body>
+</html>
